@@ -1,0 +1,254 @@
+[
+  {
+    "id": "fwy1-xizhi-s",
+    "name": "國道一號汐止段南下（測試點）",
+    "longitude": 121.6432,
+    "latitude": 25.0694,
+    "speedLimit": 100,
+    "direction": 200,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-xizhi-n",
+    "name": "國道一號汐止段北上（測試點）",
+    "longitude": 121.6444,
+    "latitude": 25.0701,
+    "speedLimit": 100,
+    "direction": 20,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-linkou-s",
+    "name": "國道一號林口段南下（測試點）",
+    "longitude": 121.3748,
+    "latitude": 25.0796,
+    "speedLimit": 110,
+    "direction": 195,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-linkou-n",
+    "name": "國道一號林口段北上（測試點）",
+    "longitude": 121.3762,
+    "latitude": 25.0804,
+    "speedLimit": 110,
+    "direction": 15,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-wugu-s-start",
+    "name": "國道一號五股段南下區間起點（測試點）",
+    "longitude": 121.4328,
+    "latitude": 25.0892,
+    "speedLimit": 110,
+    "direction": 175,
+    "type": "區間測速"
+  },
+  {
+    "id": "fwy1-wugu-s-end",
+    "name": "國道一號五股段南下區間終點（測試點）",
+    "longitude": 121.4415,
+    "latitude": 25.0524,
+    "speedLimit": 110,
+    "direction": 185,
+    "type": "區間測速"
+  },
+  {
+    "id": "fwy1-taishan-n",
+    "name": "國道一號泰山段北上（測試點）",
+    "longitude": 121.4242,
+    "latitude": 25.0561,
+    "speedLimit": 100,
+    "direction": 350,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-yangmei-s",
+    "name": "國道一號楊梅段南下（測試點）",
+    "longitude": 121.1554,
+    "latitude": 24.9146,
+    "speedLimit": 110,
+    "direction": 205,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-hsinchu-n-start",
+    "name": "國道一號新竹段北上區間起點（測試點）",
+    "longitude": 121.0088,
+    "latitude": 24.8125,
+    "speedLimit": 110,
+    "direction": 25,
+    "type": "區間測速"
+  },
+  {
+    "id": "fwy1-hsinchu-n-end",
+    "name": "國道一號新竹段北上區間終點（測試點）",
+    "longitude": 120.9824,
+    "latitude": 24.7688,
+    "speedLimit": 110,
+    "direction": 20,
+    "type": "區間測速"
+  },
+  {
+    "id": "fwy1-taichung-s",
+    "name": "國道一號台中段南下（測試點）",
+    "longitude": 120.6462,
+    "latitude": 24.1864,
+    "speedLimit": 110,
+    "direction": 200,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-tainan-s",
+    "name": "國道一號台南交流道南下（測試點）",
+    "longitude": 120.2294,
+    "latitude": 23.0142,
+    "speedLimit": 100,
+    "direction": 195,
+    "type": "固定測速"
+  },
+  {
+    "id": "fwy1-rende-n-start",
+    "name": "國道一號仁德段北上區間起點（測試點）",
+    "longitude": 120.2486,
+    "latitude": 22.9688,
+    "speedLimit": 110,
+    "direction": 15,
+    "type": "區間測速"
+  },
+  {
+    "id": "fwy1-rende-n-end",
+    "name": "國道一號仁德段北上區間終點（測試點）",
+    "longitude": 120.2365,
+    "latitude": 23.0064,
+    "speedLimit": 110,
+    "direction": 12,
+    "type": "區間測速"
+  },
+  {
+    "id": "fwy1-gangshan-n",
+    "name": "國道一號岡山段北上（測試點）",
+    "longitude": 120.3016,
+    "latitude": 22.7964,
+    "speedLimit": 110,
+    "direction": 18,
+    "type": "固定測速"
+  },
+  {
+    "id": "t84-yujing-e",
+    "name": "台84線玉井段東向（測試點）",
+    "longitude": 120.4612,
+    "latitude": 23.1244,
+    "speedLimit": 80,
+    "direction": 95,
+    "type": "固定測速"
+  },
+  {
+    "id": "t84-guantian-w-start",
+    "name": "台84線官田段西向區間起點（測試點）",
+    "longitude": 120.3588,
+    "latitude": 23.1906,
+    "speedLimit": 90,
+    "direction": 275,
+    "type": "區間測速"
+  },
+  {
+    "id": "t84-guantian-w-end",
+    "name": "台84線官田段西向區間終點（測試點）",
+    "longitude": 120.3124,
+    "latitude": 23.2148,
+    "speedLimit": 90,
+    "direction": 280,
+    "type": "區間測速"
+  },
+  {
+    "id": "t84-xiaying-e",
+    "name": "台84線下營系統東向（測試點）",
+    "longitude": 120.2866,
+    "latitude": 23.2352,
+    "speedLimit": 90,
+    "direction": 85,
+    "type": "固定測速"
+  },
+  {
+    "id": "tpe-zhongxiao-fuxing-e",
+    "name": "台北市忠孝東路、復興南路口東向（測試點）",
+    "longitude": 121.5437,
+    "latitude": 25.0414,
+    "speedLimit": 50,
+    "direction": 90,
+    "type": "科技執法-未禮讓行人"
+  },
+  {
+    "id": "tpe-zhongxiao-fuxing-n",
+    "name": "台北市復興南路、忠孝東路口北向（測試點）",
+    "longitude": 121.5435,
+    "latitude": 25.0422,
+    "speedLimit": 40,
+    "direction": 0,
+    "type": "科技執法-未依標線轉彎"
+  },
+  {
+    "id": "tpe-shimin-guangfu-e",
+    "name": "台北市市民大道、光復南路口東向（測試點）",
+    "longitude": 121.5576,
+    "latitude": 25.0446,
+    "speedLimit": 50,
+    "direction": 90,
+    "type": "科技執法-未禮讓行人"
+  },
+  {
+    "id": "tpe-zhongshan-nanjing-n",
+    "name": "台北市中山北路、南京東路口北向（測試點）",
+    "longitude": 121.5205,
+    "latitude": 25.0524,
+    "speedLimit": 50,
+    "direction": 0,
+    "type": "科技執法-未依標線轉彎"
+  },
+  {
+    "id": "ntpc-banqiao-wenhua-s",
+    "name": "新北市板橋文化路、縣民大道口南向（測試點）",
+    "longitude": 121.4626,
+    "latitude": 25.0112,
+    "speedLimit": 50,
+    "direction": 180,
+    "type": "科技執法-未禮讓行人"
+  },
+  {
+    "id": "ntpc-xinzhuang-zhongzheng-w",
+    "name": "新北市新莊中正路、中華路口西向（測試點）",
+    "longitude": 121.4518,
+    "latitude": 25.0361,
+    "speedLimit": 40,
+    "direction": 270,
+    "type": "科技執法-未依標線轉彎"
+  },
+  {
+    "id": "tn-yonghua-zhonghua-n",
+    "name": "台南市永華路、中華西路口北向（測試點）",
+    "longitude": 120.1932,
+    "latitude": 22.9898,
+    "speedLimit": 50,
+    "direction": 0,
+    "type": "科技執法-未禮讓行人"
+  },
+  {
+    "id": "tn-dongmen-e",
+    "name": "台南市東門圓環東向（測試點）",
+    "longitude": 120.2142,
+    "latitude": 22.9907,
+    "speedLimit": 40,
+    "direction": 90,
+    "type": "科技執法-未依標線轉彎"
+  },
+  {
+    "id": "tn-beimen-park-s",
+    "name": "台南市北門路、公園路口南向（測試點）",
+    "longitude": 120.2086,
+    "latitude": 22.9974,
+    "speedLimit": 40,
+    "direction": 180,
+    "type": "科技執法-未禮讓行人"
+  }
+]
