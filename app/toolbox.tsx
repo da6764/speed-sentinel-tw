@@ -1,5 +1,6 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Modal, Share, Alert, Switch } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Modal, Share, Alert, Switch, TextInput } from 'react-native';
+import { launchTurnByTurnNav } from '../src/lib/navigation';
 import {
   SectionSpeedState, UserSettings, DEFAULT_SETTINGS,
   getUserSettings, saveUserSettings, syncRemoteCameras, getSavedAmount, addSavedRecord, updateSectionSpeed, speakWarning
@@ -12,6 +13,7 @@ export default function ToolboxScreen() {
   const [cfg, setCfg] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [hud, setHud] = useState(false);
   const [miniMode, setMiniMode] = useState(false);
+  const [destInput, setDestInput] = useState("");
   const [flash, setFlash] = useState(false);
   const [sec, setSec] = useState<SectionSpeedState>({
     active: false, name: '台84線 官田-渡頭 區間測速', speedLimit: 80, totalDistanceMeters: 3200,
@@ -64,6 +66,39 @@ export default function ToolboxScreen() {
         <TouchableOpacity style={[s.btn, { backgroundColor: '#8B5CF6', marginBottom: 14 }]} onPress={() => setMiniMode(true)}>
           <Text style={s.btnTxt}>🪟 啟動縮小懸浮窗(可拖曳)</Text>
         </TouchableOpacity>
+
+        
+        <View style={[s.card, { borderColor: '#10B981', borderWidth: 1 }]}>
+          <Text style={s.title}>🧭 一鍵呼叫導航（自動縮小背景測速）</Text>
+          <TextInput
+            value={destInput}
+            onChangeText={setDestInput}
+            placeholder="輸入目的地（例如：台南高鐵站、國道服務區）"
+            placeholderTextColor="#64748B"
+            style={{ backgroundColor: '#0F172A', color: '#FFF', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, borderWidth: 1, borderColor: '#334155', marginBottom: 8 }}
+          />
+          <View style={s.segRow}>
+            <TouchableOpacity style={s.segBtn} onPress={() => { setMiniMode(true); launchTurnByTurnNav('附近加油站'); }}>
+              <Text style={s.segTxt}>⛽ 附近加油站</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={s.segBtn} onPress={() => { setMiniMode(true); launchTurnByTurnNav('附近便利商店'); }}>
+              <Text style={s.segTxt}>🏪 附近超商</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={s.segBtn} onPress={() => { setMiniMode(true); launchTurnByTurnNav('附近停車場'); }}>
+              <Text style={s.segTxt}>🅿️ 附近停車場</Text>
+            </TouchableOpacity>
+          </View>
+          <TouchableOpacity
+            style={[s.btn, { backgroundColor: '#10B981' }]}
+            onPress={() => {
+              if (!destInput.trim()) { Alert.alert('請輸入目的地', '請先輸入想去的地方，或直接點上方快捷按鈕！'); return; }
+              setMiniMode(true);
+              launchTurnByTurnNav(destInput);
+            }}
+          >
+            <Text style={s.btnTxt}>🚀 開始導航並縮小《極速哨兵》</Text>
+          </TouchableOpacity>
+        </View>
 
         <View style={[s.card, { borderColor: '#38BDF8', borderWidth: 1 }]}>
           <Text style={s.title}>⚙️ 駕駛設置與省電模式</Text>
