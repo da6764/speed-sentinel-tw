@@ -118,7 +118,7 @@ export default function CamerasScreen() {
         </View>
 
         <Text style={styles.count}>
-          {visible.length} 個測試點
+          {visible.length} 個執法點
           {radar.latitude == null ? '・尚未定位，距離先不顯示' : '・由近到遠'}
         </Text>
 

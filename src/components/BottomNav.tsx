@@ -1,12 +1,13 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+﻿import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter, usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Crown, Gauge, MapPin } from 'lucide-react-native';
+import { Crown, Gauge, MapPin, Shield } from 'lucide-react-native';
 import { colors } from '../theme';
 
 const items = [
   { href: '/', label: '行車', icon: Gauge },
   { href: '/cameras', label: '點位', icon: MapPin },
+  { href: '/toolbox', label: '戰情室', icon: Shield },
   { href: '/vip', label: 'VIP', icon: Crown },
 ] as const;
 
@@ -26,7 +27,7 @@ export function BottomNav() {
             onPress={() => router.push(item.href)}
             style={[styles.item, active && styles.itemActive]}
           >
-            <Icon color={active ? colors.bg : colors.cyan} size={26} strokeWidth={2.4} />
+            <Icon color={active ? colors.bg : colors.cyan} size={24} strokeWidth={2.4} />
             <Text style={[styles.label, active && styles.labelActive]}>{item.label}</Text>
           </Pressable>
         );
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colors.cyan,
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '800',
   },
   labelActive: {

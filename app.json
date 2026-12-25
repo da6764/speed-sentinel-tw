@@ -13,9 +13,12 @@
       "supportsTablet": true,
       "infoPlist": {
         "CFBundleDisplayName": "極速哨兵",
-        "UIBackgroundModes": ["location", "audio"],
-        "NSLocationWhenInUseUsageDescription": "極速哨兵需要在您行車時取得位置，以計算與前方測速及科技執法點的距離，並用語音提醒限速。位置只用來比對距離與方向，不會上傳。",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "極速哨兵需要背景定位，才能在手機鎖屏或您切換到 Google 地圖等導航 App 時，持續偵測前方測速與科技執法點並語音播報。位置只用來計算距離，不會上傳或用來追蹤您。",
+        "UIBackgroundModes": [
+          "location",
+          "audio"
+        ],
+        "NSLocationWhenInUseUsageDescription": "極速哨兵需要取得您的位置，以偵測前方測速照相與科技執法路段並提供語音警示。",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "極速哨兵需要背景位置權限，讓您在關閉螢幕或使用導航時仍能持續接收測速與科技執法語音提醒。",
         "NSLocationAlwaysUsageDescription": "極速哨兵需要背景定位，才能在鎖屏或使用其他導航 App 時繼續語音提醒前方測速與科技執法點。位置不會上傳。"
       }
     },
@@ -26,9 +29,7 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_BACKGROUND_LOCATION",
         "FOREGROUND_SERVICE",
-        "FOREGROUND_SERVICE_LOCATION",
-        "WAKE_LOCK",
-        "POST_NOTIFICATIONS"
+        "FOREGROUND_SERVICE_LOCATION"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#05070A",
