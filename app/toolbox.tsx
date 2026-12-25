@@ -62,7 +62,7 @@ export default function ToolboxScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity style={[s.btn, { backgroundColor: '#8B5CF6', marginBottom: 14 }]} onPress={() => setMiniMode(true)}>
-          <Text style={s.btnTxt}>🪟 啟動神盾同款縮小懸浮窗（可拖曳）</Text>
+          <Text style={s.btnTxt}>🪟 啟動縮小懸浮窗(可拖曳)</Text>
         </TouchableOpacity>
 
         <View style={[s.card, { borderColor: '#38BDF8', borderWidth: 1 }]}>
