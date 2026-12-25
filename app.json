@@ -15,7 +15,8 @@
         "CFBundleDisplayName": "極速哨兵",
         "UIBackgroundModes": [
           "location",
-          "audio"
+          "audio",
+          "picture-in-picture"
         ],
         "NSLocationWhenInUseUsageDescription": "極速哨兵需要取得您的位置，以偵測前方測速照相與科技執法路段並提供語音警示。",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "極速哨兵需要背景位置權限，讓您在關閉螢幕或使用導航時仍能持續接收測速與科技執法語音提醒。",
@@ -29,7 +30,8 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_BACKGROUND_LOCATION",
         "FOREGROUND_SERVICE",
-        "FOREGROUND_SERVICE_LOCATION"
+        "FOREGROUND_SERVICE_LOCATION",
+        "SYSTEM_ALERT_WINDOW"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#05070A",
