@@ -35,7 +35,7 @@ export default function CamerasScreen() {
 
   const ranked = useMemo(() => {
     if (radar.latitude == null || radar.longitude == null) {
-      return cameras.map((camera) => ({ camera, distanceM: null as number | null, sameDirection: false }));
+      return cameras.slice(0, 50).map((camera) => ({ camera, distanceM: null as number | null, sameDirection: false }));
     }
     return rankCameras(
       { latitude: radar.latitude, longitude: radar.longitude, heading: radar.heading },
@@ -103,7 +103,7 @@ export default function CamerasScreen() {
         {error ? <Text style={styles.error}>{error}</Text> : null}
 
         <View style={styles.filters}>
-          {filters.map((item) => {
+          {filters.slice(0, 50).map((item) => {
             const active = filter === item.id;
             return (
               <Pressable
@@ -122,7 +122,7 @@ export default function CamerasScreen() {
           {radar.latitude == null ? '・尚未定位，距離先不顯示' : '・由近到遠'}
         </Text>
 
-        {visible.map((item) => (
+        {visible.slice(0, 50).map((item) => (
           <CameraRow
             key={item.camera.id}
             camera={item.camera}
