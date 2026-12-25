@@ -1,6 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Modal, Share, Alert, Switch, TextInput } from 'react-native';
 import { launchTurnByTurnNav } from '../src/lib/navigation';
+import { useAutoFloatingOnBackground } from '../src/lib/autoPipBridge';
 import {
   SectionSpeedState, UserSettings, DEFAULT_SETTINGS,
   getUserSettings, saveUserSettings, syncRemoteCameras, getSavedAmount, addSavedRecord, updateSectionSpeed, speakWarning
@@ -13,6 +14,7 @@ export default function ToolboxScreen() {
   const [cfg, setCfg] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [hud, setHud] = useState(false);
   const [miniMode, setMiniMode] = useState(false);
+  useAutoFloatingOnBackground(true, () => setMiniMode(true));
   const [destInput, setDestInput] = useState("");
   const [flash, setFlash] = useState(false);
   const [sec, setSec] = useState<SectionSpeedState>({
