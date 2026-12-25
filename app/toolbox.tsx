@@ -4,7 +4,6 @@ import {
   SectionSpeedState, UserSettings, DEFAULT_SETTINGS,
   getUserSettings, saveUserSettings, syncRemoteCameras, getSavedAmount, addSavedRecord, updateSectionSpeed, speakWarning
 } from '../src/lib/advancedFeatures';
-import { BottomNav } from '../src/components/BottomNav';
 import { MiniFloatingWidget } from '../src/components/MiniFloatingWidget';
 
 export default function ToolboxScreen() {
@@ -55,26 +54,30 @@ export default function ToolboxScreen() {
 
   return (
     <View style={[{ flex: 1, backgroundColor: '#0B0F19' }, flash && { borderWidth: 6, borderColor: '#FF3B30' }]}>
-      <ScrollView style={{ flex: 1, padding: 16 }} contentContainerStyle={{ paddingBottom: 100 }}>
+      <ScrollView style={{ flex: 1, padding: 16 }} contentContainerStyle={{ paddingBottom: 40 }}>
         <Text style={s.h1}>戰情室與駕駛設置</Text>
+
         <TouchableOpacity style={s.syncBar} onPress={async () => { const r = await syncRemoteCameras(); setSyncText(r); Alert.alert('同步完成', r); }}>
           <Text style={s.syncTxt}>🟢 {syncText}（點此手動同步）</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={[s.btn, { backgroundColor: "#8B5CF6", marginBottom: 14 }]} onPress={() => setMiniMode(true)}><Text style={s.btnTxt}>?? ????????????????</Text></TouchableOpacity>
+        <TouchableOpacity style={[s.btn, { backgroundColor: '#8B5CF6', marginBottom: 14 }]} onPress={() => setMiniMode(true)}>
+          <Text style={s.btnTxt}>🪟 啟動神盾同款縮小懸浮窗（可拖曳）</Text>
+        </TouchableOpacity>
+
         <View style={[s.card, { borderColor: '#38BDF8', borderWidth: 1 }]}>
           <Text style={s.title}>⚙️ 駕駛設置與省電模式</Text>
 
           <Text style={s.label}>1. GPS 定位精準度與功耗模式</Text>
           <View style={s.segRow}>
             <TouchableOpacity style={[s.segBtn, cfg.gpsPrecisionMode === 'high' && s.segActive]} onPress={() => updateCfg({ gpsPrecisionMode: 'high' })}>
-              <Text style={[s.segTxt, cfg.gpsPrecisionMode === 'high' && s.segTxtActive]}>高精準 (1秒)</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit style={[s.segTxt, cfg.gpsPrecisionMode === 'high' && s.segTxtActive]}>高精準 1秒</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[s.segBtn, cfg.gpsPrecisionMode === 'balanced' && s.segActive]} onPress={() => updateCfg({ gpsPrecisionMode: 'balanced' })}>
-              <Text style={[s.segTxt, cfg.gpsPrecisionMode === 'balanced' && s.segTxtActive]}>智慧平衡 (2秒)</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit style={[s.segTxt, cfg.gpsPrecisionMode === 'balanced' && s.segTxtActive]}>智慧平衡 2秒</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[s.segBtn, cfg.gpsPrecisionMode === 'eco' && s.segActive]} onPress={() => updateCfg({ gpsPrecisionMode: 'eco' })}>
-              <Text style={[s.segTxt, cfg.gpsPrecisionMode === 'eco' && s.segTxtActive]}>長途省電 (4秒)</Text>
+              <Text numberOfLines={1} adjustsFontSizeToFit style={[s.segTxt, cfg.gpsPrecisionMode === 'eco' && s.segTxtActive]}>長途省電 4秒</Text>
             </TouchableOpacity>
           </View>
 
@@ -82,7 +85,7 @@ export default function ToolboxScreen() {
           <View style={s.segRow}>
             {distOptions.map((d) => (
               <TouchableOpacity key={d} style={[s.segBtn, cfg.alertDistanceMeters === d && s.segActive]} onPress={() => updateCfg({ alertDistanceMeters: d })}>
-                <Text style={[s.segTxt, cfg.alertDistanceMeters === d && s.segTxtActive]}>{d}m</Text>
+                <Text numberOfLines={1} style={[s.segTxt, cfg.alertDistanceMeters === d && s.segTxtActive]}>{d}m</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -91,7 +94,7 @@ export default function ToolboxScreen() {
           <View style={s.segRow}>
             {tolOptions.map((tol) => (
               <TouchableOpacity key={tol} style={[s.segBtn, cfg.overspeedTolerance === tol && s.segActive]} onPress={() => updateCfg({ overspeedTolerance: tol })}>
-                <Text style={[s.segTxt, cfg.overspeedTolerance === tol && s.segTxtActive]}>+{tol} km/h</Text>
+                <Text numberOfLines={1} style={[s.segTxt, cfg.overspeedTolerance === tol && s.segTxtActive]}>+{tol} km/h</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -99,10 +102,10 @@ export default function ToolboxScreen() {
           <Text style={s.label}>4. 語音播報語速</Text>
           <View style={s.segRow}>
             <TouchableOpacity style={[s.segBtn, cfg.speechRate === 1.0 && s.segActive]} onPress={() => { updateCfg({ speechRate: 1.0 }); speakWarning('已切換為標準語速'); }}>
-              <Text style={[s.segTxt, cfg.speechRate === 1.0 && s.segTxtActive]}>標準 (1.0x)</Text>
+              <Text numberOfLines={1} style={[s.segTxt, cfg.speechRate === 1.0 && s.segTxtActive]}>標準 (1.0x)</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[s.segBtn, cfg.speechRate === 1.2 && s.segActive]} onPress={() => { updateCfg({ speechRate: 1.2 }); speakWarning('已切換為快速播報語速'); }}>
-              <Text style={[s.segTxt, cfg.speechRate === 1.2 && s.segTxtActive]}>快速 (1.2x)</Text>
+              <Text numberOfLines={1} style={[s.segTxt, cfg.speechRate === 1.2 && s.segTxtActive]}>快速 (1.2x)</Text>
             </TouchableOpacity>
           </View>
 
@@ -147,8 +150,7 @@ export default function ToolboxScreen() {
         </View>
       </ScrollView>
 
-      <MiniFloatingWidget visible={miniMode} speed={sec.active ? 86 : 64} limit={80} alertText="450m ??????" onExpand={() => setMiniMode(false)} />
-      <BottomNav />
+      <MiniFloatingWidget visible={miniMode} speed={sec.active ? 86 : 64} limit={80} alertText="450m 路口科技執法" onExpand={() => setMiniMode(false)} />
 
       <Modal visible={hud} animationType="fade">
         <View style={s.hudBg}>
@@ -165,15 +167,15 @@ export default function ToolboxScreen() {
 
 const s = StyleSheet.create({
   h1: { color: '#FFF', fontSize: 24, fontWeight: '800', marginTop: 44, marginBottom: 12 },
-  syncBar: { backgroundColor: '#0F291E', padding: 12, borderRadius: 12, marginBottom: 14, borderWidth: 1, borderColor: '#10B981' },
-  syncTxt: { color: '#34D399', fontSize: 13, fontWeight: '700' },
-  card: { backgroundColor: '#151C2C', borderRadius: 16, padding: 16, marginBottom: 14 },
-  title: { color: '#FFF', fontSize: 17, fontWeight: '700', marginBottom: 10 },
-  label: { color: '#CBD5E1', fontSize: 13, fontWeight: '600', marginBottom: 6, marginTop: 4 },
-  segRow: { flexDirection: 'row', gap: 8, marginBottom: 10 },
-segBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, backgroundColor: '#0F172A', alignItems: 'center', borderWidth: 1, borderColor: '#334155' },
+syncBar: { backgroundColor: '#0F291E', padding: 12, borderRadius: 12, marginBottom: 14, borderWidth: 1, borderColor: '#10B981' },
+syncTxt: { color: '#34D399', fontSize: 13, fontWeight: '700' },
+card: { backgroundColor: '#151C2C', borderRadius: 16, padding: 16, marginBottom: 14 },
+title: { color: '#FFF', fontSize: 17, fontWeight: '700', marginBottom: 10 },
+label: { color: '#CBD5E1', fontSize: 13, fontWeight: '600', marginBottom: 6, marginTop: 4 },
+segRow: { flexDirection: 'row', gap: 6, marginBottom: 10 },
+segBtn: { flex: 1, paddingVertical: 10, paddingHorizontal: 4, borderRadius: 10, backgroundColor: '#0F172A', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#334155' },
 segActive: { backgroundColor: '#38BDF8', borderColor: '#38BDF8' },
-segTxt: { color: '#94A3B8', fontWeight: '700', fontSize: 13 },
+segTxt: { color: '#94A3B8', fontWeight: '700', fontSize: 12 },
 segTxtActive: { color: '#0B0F19' },
 swRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: '#1E293B' },
 swTxt: { color: '#E2E8F0', fontSize: 14 },
