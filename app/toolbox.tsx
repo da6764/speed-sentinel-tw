@@ -5,12 +5,14 @@ import {
   getUserSettings, saveUserSettings, syncRemoteCameras, getSavedAmount, addSavedRecord, updateSectionSpeed, speakWarning
 } from '../src/lib/advancedFeatures';
 import { BottomNav } from '../src/components/BottomNav';
+import { MiniFloatingWidget } from '../src/components/MiniFloatingWidget';
 
 export default function ToolboxScreen() {
   const [syncText, setSyncText] = useState('正在檢查雲端資料庫...');
   const [savings, setSavings] = useState({ count: 12, ntd: 19200 });
   const [cfg, setCfg] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [hud, setHud] = useState(false);
+  const [miniMode, setMiniMode] = useState(false);
   const [flash, setFlash] = useState(false);
   const [sec, setSec] = useState<SectionSpeedState>({
     active: false, name: '台84線 官田-渡頭 區間測速', speedLimit: 80, totalDistanceMeters: 3200,
@@ -59,6 +61,7 @@ export default function ToolboxScreen() {
           <Text style={s.syncTxt}>🟢 {syncText}（點此手動同步）</Text>
         </TouchableOpacity>
 
+        <TouchableOpacity style={[s.btn, { backgroundColor: "#8B5CF6", marginBottom: 14 }]} onPress={() => setMiniMode(true)}><Text style={s.btnTxt}>?? ????????????????</Text></TouchableOpacity>
         <View style={[s.card, { borderColor: '#38BDF8', borderWidth: 1 }]}>
           <Text style={s.title}>⚙️ 駕駛設置與省電模式</Text>
 
@@ -144,6 +147,7 @@ export default function ToolboxScreen() {
         </View>
       </ScrollView>
 
+      <MiniFloatingWidget visible={miniMode} speed={sec.active ? 86 : 64} limit={80} alertText="450m ??????" onExpand={() => setMiniMode(false)} />
       <BottomNav />
 
       <Modal visible={hud} animationType="fade">
