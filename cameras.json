@@ -57107,5 +57107,32 @@
     "speedLimit": 50,
     "direction": -1,
     "type": "section"
+  },
+  {
+    "id": "osm_6846860400",
+    "name": "台灣路口執法監控點 [固定測速]",
+    "latitude": 24.765569,
+    "longitude": 121.17295,
+    "speedLimit": 50,
+    "direction": -1,
+    "type": "fixed"
+  },
+  {
+    "id": "osm_11233237479",
+    "name": "台灣路口執法監控點 [固定測速]",
+    "latitude": 24.82369,
+    "longitude": 121.82065,
+    "speedLimit": 50,
+    "direction": -1,
+    "type": "fixed"
+  },
+  {
+    "id": "osm_14026607283",
+    "name": "台灣路口執法監控點 [固定測速]",
+    "latitude": 25.03935,
+    "longitude": 121.528772,
+    "speedLimit": 50,
+    "direction": 30,
+    "type": "fixed"
   }
 ]
