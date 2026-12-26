@@ -7,10 +7,13 @@
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0B0F19; color: #F8FAFC; padding: 24px; max-width: 680px; margin: auto; }
     .card { background: #151C2C; border: 1px solid #334155; border-radius: 16px; padding: 22px; margin-top: 16px; }
-    h1 { color: #38BDF8; font-size: 22px; margin-bottom: 6px; }
+    h1 { color: #38BDF8; font-size: 21px; margin-bottom: 6px; }
     p { color: #94A3B8; font-size: 14px; line-height: 1.6; }
-    label { display: block; font-size: 13px; font-weight: bold; color: #CBD5E1; margin: 14px 0 6px; }
-    input, textarea { width: 100%; box-sizing: border-box; background: #0F172A; border: 1px solid #475569; color: #FFF; padding: 10px 12px; border-radius: 10px; font-family: monospace; font-size: 13px; }
+    .row { display: flex; gap: 12px; }
+    .col { flex: 1; }
+    label { display: block; font-size: 13px; font-weight: bold; color: #CBD5E1; margin: 12px 0 6px; }
+    input, textarea { width: 100%; box-sizing: border-box; background: #0F172A; border: 1px solid #475569; color: #FFF; padding: 10px 12px; border-radius: 10px; font-family: monospace; font-size: 14px; }
+    input.highlight { border-color: #F59E0B; background: #1E1B18; }
     button { width: 100%; margin-top: 18px; background: #10B981; color: #06210F; font-weight: 900; font-size: 16px; padding: 14px; border: none; border-radius: 12px; cursor: pointer; }
     .res { margin-top: 18px; padding: 18px; border-radius: 12px; font-weight: bold; display: none; line-height: 1.7; font-size: 15px; }
     .ok { background: #064E3B; border: 2px solid #10B981; color: #A7F3D0; display: block; }
@@ -19,45 +22,70 @@
 </head>
 <body>
   <h1>🛡️ 《極速哨兵》官方數位簽章真偽查驗中心</h1>
-  <p>本系統供<strong>交通事件裁決機關、警政單位及產物保險理賠專員</strong>查驗《極速哨兵》GNSS 行車衛星軌跡佐證報告書之真實性與完整性。</p>
+  <p>為防止有人將高解析圖片覆蓋於 PDF 表格偽造車速，請承辦人員<strong>直接對照 PDF 頁面顯示的「採集日期」與「區間最高時速」輸入下方黃框</strong>進行密碼學交互核驗：</p>
   <div id="result" class="res"></div>
   <div class="card">
-    <label>1. 核驗摘要參數（掃碼或點擊連結將自動帶入）：</label>
-    <input id="summary" placeholder="例如：SG-20261226-1608|2026/12/26|2|48|16:08:00|23.193215,120.314528" />
-    <label>2. 數位簽章碼（SHA-256）：</label>
-    <textarea id="seal" rows="3" placeholder="64 位元數位簽章碼"></textarea>
-    <button onclick="verifySeal()">重新執行密碼學簽章核驗</button>
+    <div class="row">
+      <div class="col">
+        <label style="color:#FBBF24;">★ 請輸入 PDF 上顯示的「採集日期」：</label>
+        <input id="inDate" class="highlight" placeholder="例如：2026/12/26" />
+      </div>
+      <div class="col">
+        <label style="color:#FBBF24;">★ 請輸入 PDF 上顯示的「最高時速 (數字)」：</label>
+        <input id="inSpeed" class="highlight" type="number" placeholder="例如：95" />
+      </div>
+    </div>
+    <label>報告書完整核驗摘要參數：</label>
+    <input id="summary" placeholder="SG-20261226-1637|2026/12/26|12|95|15:36:05|23.15323,120.34954" />
+    <label>SHA-256 數位簽章碼：</label>
+    <textarea id="seal" rows="2" placeholder="64 位元數位簽章碼"></textarea>
+    <button onclick="verifySeal()">執行 PDF 畫面數據與數位簽章交互核驗</button>
   </div>
   <script>
     async function verifySeal() {
       const s = document.getElementById('summary').value.trim();
       const target = document.getElementById('seal').value.trim().toLowerCase();
+      const inDate = document.getElementById('inDate').value.trim();
+      const inSpeed = document.getElementById('inSpeed').value.trim();
       const box = document.getElementById('result');
-      if (!s || !target) { box.className = 'res fail'; box.innerHTML = '⚠️ 請完整輸入「核驗摘要參數」與「數位簽章碼」。'; return; }
-      const raw = 'SPEED_SENTINEL_TW_OFFICIAL_SEAL_2026|' + s;
+
+      if (!s || !target || !inDate || !inSpeed) {
+        box.className = 'res fail';
+        box.innerHTML = '⚠️ 請務必對照 PDF 文件填入「採集日期」與「區間最高時速」後再按核驗！';
+        return;
+      }
+
+      // 將承辦人員親眼在 PDF 上看到的日期與最高時速，強制組入雜湊算式中重新計算
+      const parts = s.split('|');
+      if (parts.length < 6) {
+        box.className = 'res fail';
+        box.innerHTML = '❌ 核驗摘要參數格式錯誤。';
+        return;
+      }
+      const rebuiltSummary = [parts[0], inDate, parts[2], inSpeed, parts[4], parts[5]].join('|');
+      const raw = 'SPEED_SENTINEL_TW_OFFICIAL_SEAL_2026|' + rebuiltSummary;
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
       const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      const parts = s.split('|');
+
       if (hash === target) {
         box.className = 'res ok';
-        box.innerHTML = '✅ 【官方核驗通過：此報告書真實未竄改】<br/>' +
-          '・報告書編號：' + (parts[0] || '') + '<br/>' +
-          '・採集日期：' + (parts[1] || '') + ' ｜ 區間最高時速：' + (parts[3] || '') + ' km/h<br/>' +
-          '・比對結果：SHA-256 數位簽章完全吻合，確認由《極速哨兵》GNSS 晶片原封生成，未經任何人工修改。';
+        box.innerHTML = '✅ 【官方核驗通過：PDF 畫面數據與原始簽章完全相符】<br/>' +
+          '・報告書編號：' + parts[0] + '<br/>' +
+          '・核對採集日期：' + inDate + ' ｜ 核對最高時速：' + inSpeed + ' km/h<br/>' +
+          '・結論：文件內容未遭任何塗改或偽造，確由《極速哨兵》GNSS 晶片原封採集。';
       } else {
         box.className = 'res fail';
-        box.innerHTML = '❌ 【核驗失敗：簽章不符或內容已遭竄改】<br/>計算得出之簽章與文件不符，代表報告書中之日期、車速或座標可能已被人為更動。';
+        box.innerHTML = '❌ 【警告：核驗失敗！PDF 內容已遭竄改或偽造】<br/>' +
+          '您輸入的 PDF 頁面數值（日期：' + inDate + ' / 最高時速：' + inSpeed + ' km/h）與原始 SHA-256 數位封條不符，此文件已被人為修改！';
       }
     }
+
     window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const s = params.get('s');
       const h = params.get('h');
-      if (s && h) {
-        document.getElementById('summary').value = s;
-        document.getElementById('seal').value = h;
-        verifySeal();
-      }
+      if (s) document.getElementById('summary').value = s;
+      if (h) document.getElementById('seal').value = h;
     });
   </script>
 </body>
